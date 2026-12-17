@@ -1,0 +1,398 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+/* Warm Royal brand tokens. The toggle switches between warm ivory and soft ivory. */
+:root {
+  color-scheme: light;
+  --c-page: #f7f3ea;
+  --c-deep: #efe7d9;
+  --c-surface: #fffcf6;
+  --c-line: #e2d5c2;
+  --c-fg: #35272a;
+  --c-muted: #6f6258;
+  --c-label: #907f70;
+  --c-violet: #713b43;
+  --c-indigo: #875350;
+  --c-lavender: #805a31;
+  --c-fuchsia: #875350;
+  --c-cyan: #713b43;
+  --c-live: #713b43;
+  --c-live-fg: #fffcf6;
+  --c-button-fg: #fffcf6;
+  --c-royal: #713b43;
+  --c-rose: #98605d;
+  --c-gold: #b18a56;
+  --c-warm-white: #fffcf6;
+  --c-espresso: #35272a;
+  --c-taupe: #786b60;
+  --c-nav-shadow: rgb(82 48 43 / 0.14);
+  --c-scrollbar-track: #f7f3ea;
+  --c-scrollbar-thumb: #b18a56;
+  --c-scrollbar-hover: #713b43;
+  --c-selection: #713b43;
+  --c-selection-text: #fffcf6;
+}
+
+/* Soft ivory mode remains within the same warm palette and keeps accent text AA-compliant. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --c-page: #fffcf6;
+  --c-deep: #efe7d9;
+  --c-surface: #fffefa;
+  --c-line: #e2d5c2;
+  --c-fg: #35272a;
+  --c-muted: #6f6258;
+  --c-label: #907f70;
+  --c-violet: #713b43;
+  --c-indigo: #875350;
+  --c-lavender: #805a31;
+  --c-fuchsia: #875350;
+  --c-cyan: #713b43;
+  --c-live: #713b43;
+  --c-live-fg: #fffcf6;
+  --c-button-fg: #fffcf6;
+  --c-royal: #713b43;
+  --c-rose: #98605d;
+  --c-gold: #b18a56;
+  --c-warm-white: #fffcf6;
+  --c-espresso: #35272a;
+  --c-taupe: #786b60;
+  --c-nav-shadow: rgb(82 48 43 / 0.11);
+  --c-scrollbar-track: #fffcf6;
+  --c-scrollbar-thumb: #b18a56;
+  --c-scrollbar-hover: #713b43;
+  --c-selection: #713b43;
+  --c-selection-text: #fffcf6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-page font-sans text-fg antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-cyan;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+html {
+  background: var(--c-page);
+  scrollbar-color: var(--c-scrollbar-thumb) var(--c-scrollbar-track);
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--c-scrollbar-track);
+}
+
+html::-webkit-scrollbar-thumb {
+  border: 2px solid var(--c-scrollbar-track);
+  border-radius: 999px;
+  background: var(--c-scrollbar-thumb);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--c-scrollbar-hover);
+}
+
+::selection {
+  background: var(--c-selection);
+  color: var(--c-selection-text);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(90deg, var(--c-royal), var(--c-rose), var(--c-gold));
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-warm-gradient {
+  background-image: linear-gradient(125deg, #efe7d9, #f7f3ea 52%, #f3e8d8);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--c-muted) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--c-muted) 7%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 78%);
+}
+
+@utility glass-surface {
+  background-color: color-mix(in srgb, var(--c-surface) 78%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--c-fg) 6%, transparent);
+}
+
+.royal-footer {
+  --c-fg: #fffcf6;
+  --c-muted: #efe7d9;
+  --c-line: rgb(239 231 217 / 0.26);
+  --c-lavender: #e0c18f;
+  --c-gold: #e0c18f;
+  --c-deep: #713b43;
+}
+
+.royal-footer .brand-accent {
+  color: #e0c18f;
+}
+
+.brand-mark-icon {
+  display: block;
+  width: 29px;
+  height: 32px;
+  flex: 0 0 auto;
+  background: linear-gradient(100deg, var(--c-royal), var(--c-rose) 52%, var(--c-gold));
+  -webkit-mask: url("/logo-mark.png") center / contain no-repeat;
+  mask: url("/logo-mark.png") center / contain no-repeat;
+}
+
+.brand-mark-large {
+  width: 80px;
+  height: 88px;
+}
+
+.royal-footer .brand-mark-icon {
+  background: linear-gradient(100deg, #fffcf6 0 54%, #e0c18f);
+}
+
+/* Set for one frame by the theme toggle so the whole page changes colour at once. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Soft glow that follows the mouse over a card. Positions come from <SpotlightTracker />. */
+@utility spotlight {
+  /* Own stacking layer, so the glow (z-index -1) sits above the card background but under its text. */
+  isolation: isolate;
+  &::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--c-violet) 16%, transparent),
+      transparent 70%
+    );
+  }
+  @media (hover: hover) {
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+/* 3D tilt towards the pointer. --rx / --ry are set by <SpotlightTracker /> (hover devices only). */
+@utility tilt {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 0.15s ease-out,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+    will-change: transform;
+    &:not(:hover) {
+      transition-duration: 0.5s;
+    }
+  }
+}
+
+/* Tip over and settle on scroll. Content stays visible without JavaScript or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: perspective(900px) rotateX(14deg) translateY(28px) scale(0.97);
+    transform-origin: 50% 100%;
+  }
+  [data-reveal] {
+    transition:
+      opacity 0.7s ease,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* Hero scene: logo and rings in real 3D, turned by the pointer through --hx / --hy. */
+.scene3d {
+  perspective: 800px;
+}
+.scene3d-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--hy, 0deg)) rotateY(var(--hx, 0deg));
+  transition: transform 0.25s ease-out;
+}
+.scene3d-ring {
+  position: absolute;
+  inset: -14%;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in srgb, var(--c-lavender) 80%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c-violet) 35%, transparent);
+  transform-style: preserve-3d;
+  /* Static tilt; the animation below spins it. */
+  transform: rotateX(var(--tx, 70deg)) rotateY(var(--ty, 0deg));
+}
+.scene3d-ring[data-ring="b"] {
+  border-color: color-mix(in srgb, var(--c-cyan) 85%, transparent);
+}
+.scene3d-ring[data-ring="c"] {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--c-fuchsia) 75%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene3d-ring {
+    animation: ring-spin 12s linear infinite;
+  }
+  .scene3d-ring[data-ring="b"] {
+    animation-duration: 18s;
+    animation-direction: reverse;
+    border-color: color-mix(in srgb, var(--c-cyan) 85%, transparent);
+  }
+  .scene3d-ring[data-ring="c"] {
+    animation-duration: 26s;
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--c-fuchsia) 75%, transparent);
+  }
+  .scene3d-float {
+    animation: float3d 6s ease-in-out infinite;
+  }
+}
+@keyframes ring-spin {
+  from {
+    transform: rotateX(var(--tx, 70deg)) rotateY(var(--ty, 0deg)) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(var(--tx, 70deg)) rotateY(var(--ty, 0deg)) rotateZ(360deg);
+  }
+}
+@keyframes float3d {
+  0%,
+  100% {
+    transform: translateZ(40px) translateY(0);
+  }
+  50% {
+    transform: translateZ(60px) translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Replace the desktop pointer with a soft smoke-like follower. */
+html.smoke-cursor-enabled,
+html.smoke-cursor-enabled * {
+  cursor: none !important;
+}
+
+.smoke-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transform-origin: 50% 50%;
+  transition:
+    opacity 140ms ease,
+    transform 90ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.smoke-cursor[data-visible="true"] {
+  opacity: 1;
+}
+.smoke-cursor::before {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--c-cyan) 35%, transparent) 0%,
+    color-mix(in srgb, var(--c-lavender) 24%, transparent) 45%,
+    transparent 76%
+  );
+  content: "";
+  filter: blur(7px);
+  opacity: 0.82;
+  transition: opacity 180ms ease, inset 180ms ease;
+}
+.smoke-cursor-core {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--c-fg) 30%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--c-fg) 50%, transparent),
+    color-mix(in srgb, var(--c-cyan) 32%, transparent) 44%,
+    color-mix(in srgb, var(--c-lavender) 22%, transparent) 74%,
+    transparent
+  );
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c-cyan) 28%, transparent);
+  filter: blur(1.5px);
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+.smoke-cursor-wisp {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 12px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c-lavender) 34%, transparent);
+  filter: blur(5px);
+  opacity: 0.48;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.smoke-cursor[data-interactive="true"]::before {
+  inset: -10px;
+  opacity: 1;
+}
+.smoke-cursor[data-interactive="true"] .smoke-cursor-core {
+  transform: scale(1.18);
+  opacity: 0.95;
+}
+.smoke-cursor[data-interactive="true"] .smoke-cursor-wisp {
+  transform: translateX(-2px) scale(1.1);
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .smoke-cursor {
+    display: none;
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
